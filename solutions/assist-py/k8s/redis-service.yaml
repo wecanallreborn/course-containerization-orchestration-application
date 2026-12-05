@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: manuk-redis
+spec:
+  selector:
+    app: manuk-redis
+  ports:
+  - port: 6379
+    targetPort: 6379

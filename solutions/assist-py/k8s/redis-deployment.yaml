@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: manuk-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: manuk-redis
+  template:
+    metadata:
+      labels:
+        app: manuk-redis
+    spec:
+      containers:
+      - name: redis
+        image: redis:7-alpine
+        ports:
+        - containerPort: 6379

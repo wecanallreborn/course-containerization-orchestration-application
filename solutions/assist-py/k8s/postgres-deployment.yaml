@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: manuk-postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: manuk-postgres
+  template:
+    metadata:
+      labels:
+        app: manuk-postgres
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:15
+        env:
+        - name: POSTGRES_USER
+          value: "user_25"
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: manuk-app-secret
+              key: POSTGRES_PASSWORD
+        - name: POSTGRES_DB
+          value: "manuk25"
+        ports:
+        - containerPort: 5432
+        volumeMounts:
+        - name: data
+          mountPath: /var/lib/postgresql/data
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: manuk-postgres-pvc

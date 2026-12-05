@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: manuk-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: manuk-app
+  template:
+    metadata:
+      labels:
+        app: manuk-app
+    spec:
+      containers:
+      - name: app
+        image: assist-py-app:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - configMapRef:
+            name: manuk-app-config
+        - secretRef:
+            name: manuk-app-secret
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 20

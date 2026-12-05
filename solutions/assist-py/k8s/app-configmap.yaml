@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: manuk-app-config
+data:
+  APP_OWNER: "manuk"
+  REDIS_URL: "redis://manuk-redis:6379/0"
+  CACHE_TTL: "120"
+  DATABASE_URL: "postgresql://user_25:secret25manuk@manuk-postgres:5432/manuk25"
