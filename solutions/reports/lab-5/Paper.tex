@@ -93,6 +93,7 @@ curl http://127.0.0.1:49691/weather/Moscow
 \end{code}
 
 \reportscreenshot{pic/3.png}{Страница в браузере}{fig:3}
+\section{Пробы работоспособности (readiness и liveness)}
 
 Посмотрели статус пода, на рисунке \ref{fig:pod} представлен вывод команды.
 
@@ -101,9 +102,34 @@ curl http://127.0.0.1:49691/weather/Moscow
 \end{code}
 
 
+
 \reportscreenshot{pic/pod.png}{Терминальный вывод}{fig:pod}
 
 Проверки отличаются последсвиями для контейнера: Liveness перезапускает контейнер при неуспешной проверки, Readiness в этом случае просто исключает под из балансировки. /health запускает оба процесса. Первый используется при зависании и невозможности самостоятельно востановится, второй для моментов временной недоступности (старт, подключение, ожидание процесса).
+
+\section{Бонус}
+
+Включаем аддон Ingress. На рисунке \ref{fig:in} представлена проверка. 
+
+\begin{code}
+minikube addons enable ingress
+minikube addons list | grep ingress
+\end{code}
+
+\reportscreenshot{pic/in.png}{Терминальный вывод}{fig:in}
+
+Создали манифест для аддона и применили его. Для настройки хоста необходимо изменить файл etc/hosts
+
+\begin{code}
+minikube ip
+sudo nano /etc/hosts
+192.168.49.2 manuk.local
+\end{code}
+
+На Mac Docker изолирует сеть контейнера, поэтому 192.168.49.2 не маршрутизируется. Это особенность архитектуры докера на данной ОС. Однако при проверке убеждаемся, что все настроено верно (рисунок \ref{fig:f})
+
+
+\reportscreenshot{pic/f.png}{Терминальный вывод}{fig:f}
 
 \reportelement{Заключение}
 
