@@ -1,0 +1,61 @@
+% Замените поясняющий текст собственными результатами.
+% В шаблоне нет готового решения и обязательных внешних изображений.
+\reportelement{Введение}
+
+Целью данной лабораторной работы является развёртывание приложения из ЛР №4 (FastAPI + PostgreSQL + Redis) в локальном кластере Kubernetes, используя стандартные ресурсы K8s вместо Docker Compose. В процессе работы изучаются основные объекты Kubernetes (Deployment, Service, ConfigMap, Secret, PersistentVolumeClaim), а также механизмы проб работоспособности (readiness и liveness probes). Полученный опыт позволяет понять принципы оркестрации контейнеризированных приложений на уровне кластера.
+
+\begin{table}[H]
+  \caption{Персональные параметры}\label{tab:parameters}
+  \centering
+  \begin{tabularx}{\textwidth}{|p{0.46\textwidth}|X|}
+    \hline
+    Параметр & Значение\\ \hline
+    Номер ИСУ & \StudentISU\\ \hline
+    Персональный порт & 5455, 8025, 6395\\ \hline
+    Персональный префикс & manuk\\ \hline
+    Секретный ключ & secret25manuk\\ \hline
+    Имя баз данных & manuk-postgres\\ \hline
+  \end{tabularx}
+\end{table}
+
+
+Результат хранится в ветке \texttt{lab-\LabNumber} своего форка:
+\url{\RepositoryURL}.
+
+\chapter{Ход выполнения}
+\section{Подготовка }
+
+Для начала установили необходимые kubectl и minikube. Запуск minikube и проверка его готовности (рисунок \ref{fig:r}).
+
+\begin{code}
+minikube start --cpus=2 --memory=4096
+kubectl get nodes
+\end{code}
+
+\reportscreenshot{pic/r.png}{Терминальный вывод}{fig:r}
+
+Загружаем созданный в предыдущей работе образ и проверяем (рисунок \ref{fig:im})
+
+\begin{code}
+minikube image load assist-py-app:latest
+minikube image ls | grep assist
+\end{code}
+
+\reportscreenshot{pic/im.png}{Терминальный вывод}{fig:im}
+
+\chapter{Финальный артефакт}
+
+\reportscreenshot{pic/f.png}{Терминальный вывод}{fig:f}
+
+
+\reportelement{Заключение}
+
+В ходе выполнения лабораторной работы было успешно развёрнуто приложение из ЛР №4 (FastAPI + PostgreSQL + Redis) в локальном кластере Kubernetes с использованием стандартных ресурсов K8s вместо Docker Compose. Все компоненты (приложение, база данных и кэш) функционируют корректно, данные сохраняются с помощью PersistentVolumeClaim, а конфигурация и секреты передаются через ConfigMap и Secret. Настроенные пробы работоспособности подтверждают готовность и жизнеспособность подов, что демонстрирует понимание ключевых механизмов оркестрации в Kubernetes.
+
+% Оставьте только использованные источники и цитируйте их в тексте.
+\begin{thebibliography}{9}
+  \bibitem{docker-docs}
+  Docker Documentation: документация Docker.
+  URL: \url{https://docs.docker.com/}
+  (дата обращения: укажите свою дату).
+\end{thebibliography}
