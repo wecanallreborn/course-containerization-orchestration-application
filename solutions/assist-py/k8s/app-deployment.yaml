@@ -17,7 +17,7 @@ spec:
         image: assist-py-app:latest
         imagePullPolicy: IfNotPresent
         ports:
-        - containerPort: 8000
+        - containerPort: 8025
         envFrom:
         - configMapRef:
             name: manuk-app-config
@@ -26,12 +26,12 @@ spec:
         readinessProbe:
           httpGet:
             path: /health
-            port: 8000
+            port: 8025
           initialDelaySeconds: 5
           periodSeconds: 10
         livenessProbe:
           httpGet:
             path: /health
-            port: 8000
+            port: 8025
           initialDelaySeconds: 15
           periodSeconds: 20

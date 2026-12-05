@@ -60,12 +60,50 @@ echo -n 'secret25manuk' | base64
 echo -n 'pgpass_25' | base64
 \end{code}
 
+\section{Проверка}
+
+Применим все манифесты. (рисунок \ref{fig:apply})
+
+\begin{code}
+kubectl apply -f k8s/
+\end{code}
+
+\reportscreenshot{pic/apply.png}{Терминальный вывод}{fig:apply}
+
+Проверяем корректность работы приложения (рисунок \ref{fig:1}). Последняя команда открывает брвузер по умолчанию с открытой ссылкой на приложение (рисунок \ref{fig:2})
+
+\begin{code}
+kubectl get all
+kubectl logs -l app=manuk-app
+minikube service manuk-app
+\end{code}
 
 
-\chapter{Финальный артефакт}
+\reportscreenshot{pic/1.png}{Терминальный вывод}{fig:1}
 
-\reportscreenshot{pic/f.png}{Терминальный вывод}{fig:f}
+\reportscreenshot{pic/2.png}{Страница в браузере}{fig:2}
 
+Далее проверяем эндпоинты (рисунок \ref{fig:3}).
+
+\begin{code}
+curl http://127.0.0.1:49691/
+curl http://127.0.0.1:49691/health
+curl http://127.0.0.1:49691/weather/Moscow
+curl http://127.0.0.1:49691/weather/Moscow
+\end{code}
+
+\reportscreenshot{pic/3.png}{Страница в браузере}{fig:3}
+
+Посмотрели статус пода, на рисунке \ref{fig:pod} представлен вывод команды.
+
+\begin{code}
+  kubectl describe pod -l app=manuk-app
+\end{code}
+
+
+\reportscreenshot{pic/pod.png}{Терминальный вывод}{fig:pod}
+
+Проверки отличаются последсвиями для контейнера: Liveness перезапускает контейнер при неуспешной проверки, Readiness в этом случае просто исключает под из балансировки. /health запускает оба процесса. Первый используется при зависании и невозможности самостоятельно востановится, второй для моментов временной недоступности (старт, подключение, ожидание процесса).
 
 \reportelement{Заключение}
 

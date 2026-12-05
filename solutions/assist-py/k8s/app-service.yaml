@@ -8,6 +8,6 @@ spec:
   selector:
     app: manuk-app
   ports:
-  - port: 8000
-    targetPort: 8000
+  - port: 8025
+    targetPort: 8025
     nodePort: 30080
